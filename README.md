@@ -55,4 +55,4 @@ CI runs the tests and regenerates `results/` on every change; it fails if a sing
 
 ## Re-run with verifier v0.9.0
 
-7 Dec 2026: `make test` passes (5 of 5), and `make run` reproduce the committed result files byte for byte.
+7 Dec 2026: `make test` passes (5 of 5), and `make run` reproduces the committed result files byte for byte.
