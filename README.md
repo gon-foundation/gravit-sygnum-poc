@@ -9,7 +9,7 @@ pass a gate:
 1. **Bank rules** – asset in custody, both clients KYC-verified, sufficient balance, transfer limit.
    No evidence can override them.
 2. **Binding** – every attestation is signed over the SHA3-256 hash of *exactly this* proposal.
-3. **The public [Gravit Verifier](https://github.com/gravit-open-network-foundation/verifier) v0.5.0**
+3. **The public [Gravit Verifier](https://github.com/gon-foundation/verifier) v0.9.0**
    must classify the proposal as a *Verified Fact*: signed attestations from independent
    operators listed in a registry signed by 3 of 5 root keys, fresh (≤ 5 minutes).
    From CHF 100 000 **three** independent operators and strong provenance are required.
@@ -22,7 +22,7 @@ and auditors. Deleting or changing an entry breaks the chain.
 ## Run it
 
 ```bash
-make setup PYTHON=python3.12   # Python ≥ 3.10; installs the verifier at tag v0.5.0
+make setup PYTHON=python3.12   # Python ≥ 3.10; installs the verifier at tag v0.9.0
 make run                       # 8 scenarios → results/
 make test
 ```
@@ -52,3 +52,7 @@ CI runs the tests and regenerates `results/` on every change; it fails if a sing
 
 **Next step with Sygnum:** map one real MCP proposal format (test environment) onto
 `proposal_action`, and agree which independent operators run verifier keys.
+
+## Re-run with verifier v0.9.0
+
+7 Dec 2026: `make test` passes (5 of 5), and `make run` reproduces the committed result files byte for byte.
